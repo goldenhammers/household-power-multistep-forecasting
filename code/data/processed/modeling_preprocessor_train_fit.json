@@ -1,0 +1,159 @@
+{
+  "binary_unscaled_model_input_fields": [
+    "is_weekend",
+    "measurement_missing_flag"
+  ],
+  "continuous_model_input_fields": [
+    "global_active_power_daily_sum",
+    "global_reactive_power_daily_sum",
+    "voltage_daily_mean",
+    "global_intensity_daily_mean",
+    "sub_metering_1_daily_sum",
+    "sub_metering_2_daily_sum",
+    "sub_metering_3_daily_sum",
+    "sub_metering_remainder_daily_sum_wh",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "created_by": "src/prepare_modeling_data.py",
+  "forward_fill_missing_counts": {
+    "global_active_power_daily_sum": 82,
+    "global_intensity_daily_mean": 82,
+    "global_reactive_power_daily_sum": 82,
+    "sub_metering_1_daily_sum": 82,
+    "sub_metering_2_daily_sum": 82,
+    "sub_metering_3_daily_sum": 82,
+    "sub_metering_remainder_daily_sum_wh": 82,
+    "voltage_daily_mean": 82
+  },
+  "input_file": "data/processed/daily_features_unimputed.csv",
+  "input_standardization_train_fit": {
+    "day_of_week_cos": {
+      "mean": 0.003510905630808507,
+      "scale": 0.7074045763085963,
+      "std": 0.7074045763085963
+    },
+    "day_of_week_sin": {
+      "mean": 8.326672684688674e-18,
+      "scale": 0.7068001407465244,
+      "std": 0.7068001407465244
+    },
+    "day_of_year_cos": {
+      "mean": -0.06408408607895949,
+      "scale": 0.7201698739820002,
+      "std": 0.7201698739820002
+    },
+    "day_of_year_sin": {
+      "mean": 0.1109855358910796,
+      "scale": 0.6818583381782056,
+      "std": 0.6818583381782056
+    },
+    "global_active_power_daily_sum": {
+      "mean": 1558.8359812499998,
+      "scale": 690.4539375192777,
+      "std": 690.4539375192777
+    },
+    "global_intensity_daily_mean": {
+      "mean": 4.6157328559027775,
+      "scale": 1.994255730485192,
+      "std": 1.994255730485192
+    },
+    "global_reactive_power_daily_sum": {
+      "mean": 172.34925625,
+      "scale": 45.916736192502135,
+      "std": 45.916736192502135
+    },
+    "sub_metering_1_daily_sum": {
+      "mean": 1687.946875,
+      "scale": 1636.3589097605497,
+      "std": 1636.3589097605497
+    },
+    "sub_metering_2_daily_sum": {
+      "mean": 2133.7984375,
+      "scale": 2235.1549495359504,
+      "std": 2235.1549495359504
+    },
+    "sub_metering_3_daily_sum": {
+      "mean": 8375.9515625,
+      "scale": 3652.7163269054045,
+      "std": 3652.7163269054045
+    },
+    "sub_metering_remainder_daily_sum_wh": {
+      "mean": 13782.9028125,
+      "scale": 7303.4706508280005,
+      "std": 7303.4706508280005
+    },
+    "voltage_daily_mean": {
+      "mean": 239.82543658854166,
+      "scale": 2.0895049837382125,
+      "std": 2.0895049837382125
+    }
+  },
+  "model_input_fields_order": [
+    "global_active_power_daily_sum",
+    "global_reactive_power_daily_sum",
+    "voltage_daily_mean",
+    "global_intensity_daily_mean",
+    "sub_metering_1_daily_sum",
+    "sub_metering_2_daily_sum",
+    "sub_metering_3_daily_sum",
+    "sub_metering_remainder_daily_sum_wh",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "measurement_missing_flag"
+  ],
+  "notes": [
+    "No model windows are constructed in stage 2.",
+    "No model training is performed in stage 2.",
+    "Validation and test rows are never used to fit medians, means, standard deviations, or target scaling statistics.",
+    "global_active_energy_kwh is excluded from model inputs."
+  ],
+  "protocol_file": "configs/data_protocol.json",
+  "target_missing_counts_by_split": {
+    "test": 27,
+    "train": 32,
+    "val": 23
+  },
+  "target_observed_counts_by_split": {
+    "test": 373,
+    "train": 608,
+    "val": 377
+  },
+  "target_standardization_train_observed_fit": {
+    "mean": 1554.270092105263,
+    "observed_train_rows": 608,
+    "scale": 686.3097990447991,
+    "std": 686.3097990447991
+  },
+  "time_splits": {
+    "test": {
+      "days": 400,
+      "end": "2010-11-25",
+      "start": "2009-10-22"
+    },
+    "train": {
+      "days": 640,
+      "end": "2008-09-16",
+      "start": "2006-12-17"
+    },
+    "val": {
+      "days": 400,
+      "end": "2009-10-21",
+      "start": "2008-09-17"
+    }
+  },
+  "train_medians_for_initial_forward_fill_fallback": {
+    "global_active_power_daily_sum": 1515.347,
+    "global_intensity_daily_mean": 4.4695833333333335,
+    "global_reactive_power_daily_sum": 168.945,
+    "sub_metering_1_daily_sum": 1141.5,
+    "sub_metering_2_daily_sum": 1053.0,
+    "sub_metering_3_daily_sum": 8367.0,
+    "voltage_daily_mean": 240.32656944444446
+  }
+}

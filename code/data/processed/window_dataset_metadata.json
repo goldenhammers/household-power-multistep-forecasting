@@ -1,0 +1,228 @@
+{
+  "array_shapes": {
+    "h365_test": {
+      "x_scaled": [
+        36,
+        90,
+        14
+      ],
+      "x_unscaled": [
+        36,
+        90,
+        14
+      ],
+      "y_observed_mask": [
+        36,
+        365
+      ],
+      "y_raw": [
+        36,
+        365
+      ],
+      "y_scaled": [
+        36,
+        365
+      ]
+    },
+    "h365_train": {
+      "x_scaled": [
+        186,
+        90,
+        14
+      ],
+      "x_unscaled": [
+        186,
+        90,
+        14
+      ],
+      "y_observed_mask": [
+        186,
+        365
+      ],
+      "y_raw": [
+        186,
+        365
+      ],
+      "y_scaled": [
+        186,
+        365
+      ]
+    },
+    "h365_val": {
+      "x_scaled": [
+        36,
+        90,
+        14
+      ],
+      "x_unscaled": [
+        36,
+        90,
+        14
+      ],
+      "y_observed_mask": [
+        36,
+        365
+      ],
+      "y_raw": [
+        36,
+        365
+      ],
+      "y_scaled": [
+        36,
+        365
+      ]
+    },
+    "h90_test": {
+      "x_scaled": [
+        311,
+        90,
+        14
+      ],
+      "x_unscaled": [
+        311,
+        90,
+        14
+      ],
+      "y_observed_mask": [
+        311,
+        90
+      ],
+      "y_raw": [
+        311,
+        90
+      ],
+      "y_scaled": [
+        311,
+        90
+      ]
+    },
+    "h90_train": {
+      "x_scaled": [
+        461,
+        90,
+        14
+      ],
+      "x_unscaled": [
+        461,
+        90,
+        14
+      ],
+      "y_observed_mask": [
+        461,
+        90
+      ],
+      "y_raw": [
+        461,
+        90
+      ],
+      "y_scaled": [
+        461,
+        90
+      ]
+    },
+    "h90_val": {
+      "x_scaled": [
+        311,
+        90,
+        14
+      ],
+      "x_unscaled": [
+        311,
+        90,
+        14
+      ],
+      "y_observed_mask": [
+        311,
+        90
+      ],
+      "y_raw": [
+        311,
+        90
+      ],
+      "y_scaled": [
+        311,
+        90
+      ]
+    }
+  },
+  "construction_script": "src/build_forecast_windows.py",
+  "feature_order": [
+    "global_active_power_daily_sum",
+    "global_reactive_power_daily_sum",
+    "voltage_daily_mean",
+    "global_intensity_daily_mean",
+    "sub_metering_1_daily_sum",
+    "sub_metering_2_daily_sum",
+    "sub_metering_3_daily_sum",
+    "sub_metering_remainder_daily_sum_wh",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "measurement_missing_flag"
+  ],
+  "forecast_horizons": [
+    90,
+    365
+  ],
+  "generated_time": "2026-06-24T00:00:00+08:00",
+  "input_length": 90,
+  "sample_counts": {
+    "365": {
+      "test": 36,
+      "train": 186,
+      "val": 36
+    },
+    "90": {
+      "test": 311,
+      "train": 461,
+      "val": 311
+    }
+  },
+  "scaled_target_field": "target_global_active_power_daily_sum_scaled",
+  "source_files": {
+    "data_protocol": {
+      "path": "configs/data_protocol.json",
+      "sha256": "1d583fbf9191d57616a73b70bee02c270702b945efc8cc2521371822668203d3"
+    },
+    "preprocessor_train_fit": {
+      "path": "data/processed/modeling_preprocessor_train_fit.json",
+      "sha256": "4eb1630aaf6f873546be82f1b9628b044e57e0f9b30a83bc02c94ca9744d60d4"
+    },
+    "scaled_daily": {
+      "path": "data/processed/modeling_daily_dev_scaled.csv",
+      "sha256": "fc37b23ec7acbb15a3242ba6900d1ebc47a6e8b98c119ddfa170baceef04f617"
+    },
+    "unscaled_daily": {
+      "path": "data/processed/modeling_daily_dev_unscaled.csv",
+      "sha256": "9770805bec3c79659d09c01f7190143f195ba6f9a010e840144956fef199ccdb"
+    }
+  },
+  "target_field": "target_global_active_power_daily_sum_raw",
+  "target_mask_field": "target_observed_mask",
+  "target_mask_semantics": "1 means the original daily target is observed; 0 means the original target is missing and y_raw/y_scaled are zero-filled only as placeholders.",
+  "time_splits": {
+    "test": {
+      "days": 400,
+      "end": "2010-11-25",
+      "start": "2009-10-22"
+    },
+    "train": {
+      "days": 640,
+      "end": "2008-09-16",
+      "start": "2006-12-17"
+    },
+    "val": {
+      "days": 400,
+      "end": "2009-10-21",
+      "start": "2008-09-17"
+    }
+  },
+  "training_note": "Short horizon H=90 and long horizon H=365 must be trained separately in later stages. No model training is performed by this stage.",
+  "window_rules": {
+    "test": "Output H days stay completely within test. Historical input may use earlier train, val, and/or test dates, but never dates after the forecast origin.",
+    "train": "Input 90 days and output H days both stay completely within train.",
+    "val": "Output H days stay completely within val. Historical input may use earlier train and/or val dates, never test dates."
+  }
+}

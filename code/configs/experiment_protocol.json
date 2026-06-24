@@ -1,0 +1,19 @@
+{
+  "formal_seeds": [2026, 2027, 2028, 2029, 2030],
+  "models": [
+    "lstm_direct",
+    "transformer_direct",
+    "decomp_tcn_transformer_direct"
+  ],
+  "horizons": [90, 365],
+  "required_runs": 30,
+  "gpu_constraint": "physical_gpu_0_only",
+  "cuda_visible_devices": "0",
+  "selection_metric": "validation_masked_mae_raw",
+  "final_metrics": [
+    "test_masked_mse_raw",
+    "test_masked_mae_raw"
+  ],
+  "reporting": "mean_and_sample_std_over_5_independent_seeds",
+  "status": "planned_not_started"
+}

@@ -1,0 +1,332 @@
+{
+  "protocol_version": "1.0",
+  "formal_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "models": [
+    "lstm_direct",
+    "transformer_direct",
+    "decomp_tcn_transformer_direct"
+  ],
+  "horizons": [
+    90,
+    365
+  ],
+  "total_runs": 30,
+  "selection_metric": "validation_masked_mae_raw",
+  "final_metrics": [
+    "test_masked_mse_raw",
+    "test_masked_mae_raw"
+  ],
+  "reporting": "mean_and_sample_std_ddof_1_over_5_seeds",
+  "cuda_visible_devices": "0",
+  "single_gpu_only": true,
+  "train_test_isolation": true,
+  "status": "launcher_ready_not_started",
+  "runs": [
+    {
+      "run_id": "lstm_direct_h90_seed2026",
+      "model_type": "lstm_direct",
+      "horizon": 90,
+      "seed": 2026,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h90.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h90/seed2026",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h90.json --output-dir outputs/formal/train_val/lstm_direct/h90/seed2026 --seed 2026"
+    },
+    {
+      "run_id": "lstm_direct_h90_seed2027",
+      "model_type": "lstm_direct",
+      "horizon": 90,
+      "seed": 2027,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h90.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h90/seed2027",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h90.json --output-dir outputs/formal/train_val/lstm_direct/h90/seed2027 --seed 2027"
+    },
+    {
+      "run_id": "lstm_direct_h90_seed2028",
+      "model_type": "lstm_direct",
+      "horizon": 90,
+      "seed": 2028,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h90.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h90/seed2028",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h90.json --output-dir outputs/formal/train_val/lstm_direct/h90/seed2028 --seed 2028"
+    },
+    {
+      "run_id": "lstm_direct_h90_seed2029",
+      "model_type": "lstm_direct",
+      "horizon": 90,
+      "seed": 2029,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h90.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h90/seed2029",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h90.json --output-dir outputs/formal/train_val/lstm_direct/h90/seed2029 --seed 2029"
+    },
+    {
+      "run_id": "lstm_direct_h90_seed2030",
+      "model_type": "lstm_direct",
+      "horizon": 90,
+      "seed": 2030,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h90.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h90/seed2030",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h90.json --output-dir outputs/formal/train_val/lstm_direct/h90/seed2030 --seed 2030"
+    },
+    {
+      "run_id": "lstm_direct_h365_seed2026",
+      "model_type": "lstm_direct",
+      "horizon": 365,
+      "seed": 2026,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h365.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h365/seed2026",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h365.json --output-dir outputs/formal/train_val/lstm_direct/h365/seed2026 --seed 2026"
+    },
+    {
+      "run_id": "lstm_direct_h365_seed2027",
+      "model_type": "lstm_direct",
+      "horizon": 365,
+      "seed": 2027,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h365.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h365/seed2027",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h365.json --output-dir outputs/formal/train_val/lstm_direct/h365/seed2027 --seed 2027"
+    },
+    {
+      "run_id": "lstm_direct_h365_seed2028",
+      "model_type": "lstm_direct",
+      "horizon": 365,
+      "seed": 2028,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h365.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h365/seed2028",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h365.json --output-dir outputs/formal/train_val/lstm_direct/h365/seed2028 --seed 2028"
+    },
+    {
+      "run_id": "lstm_direct_h365_seed2029",
+      "model_type": "lstm_direct",
+      "horizon": 365,
+      "seed": 2029,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h365.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h365/seed2029",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h365.json --output-dir outputs/formal/train_val/lstm_direct/h365/seed2029 --seed 2029"
+    },
+    {
+      "run_id": "lstm_direct_h365_seed2030",
+      "model_type": "lstm_direct",
+      "horizon": 365,
+      "seed": 2030,
+      "training_script": "src/train_lstm.py",
+      "config_file": "configs/lstm_h365.json",
+      "output_dir": "outputs/formal/train_val/lstm_direct/h365/seed2030",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_lstm.py --config configs/lstm_h365.json --output-dir outputs/formal/train_val/lstm_direct/h365/seed2030 --seed 2030"
+    },
+    {
+      "run_id": "transformer_direct_h90_seed2026",
+      "model_type": "transformer_direct",
+      "horizon": 90,
+      "seed": 2026,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h90.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h90/seed2026",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h90.json --output-dir outputs/formal/train_val/transformer_direct/h90/seed2026 --seed 2026"
+    },
+    {
+      "run_id": "transformer_direct_h90_seed2027",
+      "model_type": "transformer_direct",
+      "horizon": 90,
+      "seed": 2027,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h90.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h90/seed2027",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h90.json --output-dir outputs/formal/train_val/transformer_direct/h90/seed2027 --seed 2027"
+    },
+    {
+      "run_id": "transformer_direct_h90_seed2028",
+      "model_type": "transformer_direct",
+      "horizon": 90,
+      "seed": 2028,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h90.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h90/seed2028",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h90.json --output-dir outputs/formal/train_val/transformer_direct/h90/seed2028 --seed 2028"
+    },
+    {
+      "run_id": "transformer_direct_h90_seed2029",
+      "model_type": "transformer_direct",
+      "horizon": 90,
+      "seed": 2029,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h90.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h90/seed2029",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h90.json --output-dir outputs/formal/train_val/transformer_direct/h90/seed2029 --seed 2029"
+    },
+    {
+      "run_id": "transformer_direct_h90_seed2030",
+      "model_type": "transformer_direct",
+      "horizon": 90,
+      "seed": 2030,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h90.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h90/seed2030",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h90.json --output-dir outputs/formal/train_val/transformer_direct/h90/seed2030 --seed 2030"
+    },
+    {
+      "run_id": "transformer_direct_h365_seed2026",
+      "model_type": "transformer_direct",
+      "horizon": 365,
+      "seed": 2026,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h365.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h365/seed2026",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h365.json --output-dir outputs/formal/train_val/transformer_direct/h365/seed2026 --seed 2026"
+    },
+    {
+      "run_id": "transformer_direct_h365_seed2027",
+      "model_type": "transformer_direct",
+      "horizon": 365,
+      "seed": 2027,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h365.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h365/seed2027",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h365.json --output-dir outputs/formal/train_val/transformer_direct/h365/seed2027 --seed 2027"
+    },
+    {
+      "run_id": "transformer_direct_h365_seed2028",
+      "model_type": "transformer_direct",
+      "horizon": 365,
+      "seed": 2028,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h365.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h365/seed2028",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h365.json --output-dir outputs/formal/train_val/transformer_direct/h365/seed2028 --seed 2028"
+    },
+    {
+      "run_id": "transformer_direct_h365_seed2029",
+      "model_type": "transformer_direct",
+      "horizon": 365,
+      "seed": 2029,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h365.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h365/seed2029",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h365.json --output-dir outputs/formal/train_val/transformer_direct/h365/seed2029 --seed 2029"
+    },
+    {
+      "run_id": "transformer_direct_h365_seed2030",
+      "model_type": "transformer_direct",
+      "horizon": 365,
+      "seed": 2030,
+      "training_script": "src/train_transformer.py",
+      "config_file": "configs/transformer_h365.json",
+      "output_dir": "outputs/formal/train_val/transformer_direct/h365/seed2030",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_transformer.py --config configs/transformer_h365.json --output-dir outputs/formal/train_val/transformer_direct/h365/seed2030 --seed 2030"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h90_seed2026",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 90,
+      "seed": 2026,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h90.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2026",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h90.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2026 --seed 2026"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h90_seed2027",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 90,
+      "seed": 2027,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h90.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2027",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h90.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2027 --seed 2027"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h90_seed2028",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 90,
+      "seed": 2028,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h90.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2028",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h90.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2028 --seed 2028"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h90_seed2029",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 90,
+      "seed": 2029,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h90.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2029",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h90.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2029 --seed 2029"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h90_seed2030",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 90,
+      "seed": 2030,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h90.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2030",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h90.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h90/seed2030 --seed 2030"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h365_seed2026",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 365,
+      "seed": 2026,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h365.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2026",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h365.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2026 --seed 2026"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h365_seed2027",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 365,
+      "seed": 2027,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h365.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2027",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h365.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2027 --seed 2027"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h365_seed2028",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 365,
+      "seed": 2028,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h365.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2028",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h365.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2028 --seed 2028"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h365_seed2029",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 365,
+      "seed": 2029,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h365.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2029",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h365.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2029 --seed 2029"
+    },
+    {
+      "run_id": "decomp_tcn_transformer_direct_h365_seed2030",
+      "model_type": "decomp_tcn_transformer_direct",
+      "horizon": 365,
+      "seed": 2030,
+      "training_script": "src/train_proposed.py",
+      "config_file": "configs/proposed_h365.json",
+      "output_dir": "outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2030",
+      "command": "CUDA_VISIBLE_DEVICES=0 python src/train_proposed.py --config configs/proposed_h365.json --output-dir outputs/formal/train_val/decomp_tcn_transformer_direct/h365/seed2030 --seed 2030"
+    }
+  ]
+}

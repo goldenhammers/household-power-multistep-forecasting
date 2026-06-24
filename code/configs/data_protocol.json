@@ -1,0 +1,138 @@
+{
+  "project_root": "/data01/tian/machine_study/final_work/",
+  "stage": "stage_2_split_and_modeling_preprocessing",
+  "input_file": "data/processed/daily_features_unimputed.csv",
+  "outputs": {
+    "unscaled_daily": "data/processed/modeling_daily_dev_unscaled.csv",
+    "scaled_daily": "data/processed/modeling_daily_dev_scaled.csv",
+    "train_fit": "data/processed/modeling_preprocessor_train_fit.json"
+  },
+  "time_splits": {
+    "train": {
+      "start": "2006-12-17",
+      "end": "2008-09-16",
+      "days": 640
+    },
+    "val": {
+      "start": "2008-09-17",
+      "end": "2009-10-21",
+      "days": 400
+    },
+    "test": {
+      "start": "2009-10-22",
+      "end": "2010-11-25",
+      "days": 400
+    }
+  },
+  "future_windowing": {
+    "input_length": 90,
+    "forecast_horizons": [
+      90,
+      365
+    ],
+    "train_horizon_90_and_365_separately": true,
+    "expected_sample_counts": {
+      "90_to_90": {
+        "train": 461,
+        "val": 311,
+        "test": 311
+      },
+      "90_to_365": {
+        "train": 186,
+        "val": 36,
+        "test": 36
+      }
+    },
+    "construct_windows_in_stage_2": false,
+    "construct_windows_in_stage_3": true
+  },
+  "target": {
+    "raw_input_field": "target_global_active_power_daily_sum",
+    "preserved_raw_field": "target_global_active_power_daily_sum_raw",
+    "scaled_field": "target_global_active_power_daily_sum_scaled",
+    "observed_mask_field": "target_observed_mask",
+    "description": "Course target: daily sum of global_active_power. This is not named or interpreted as kWh. Missing labels remain NaN after scaling."
+  },
+  "model_input_fields_order": [
+    "global_active_power_daily_sum",
+    "global_reactive_power_daily_sum",
+    "voltage_daily_mean",
+    "global_intensity_daily_mean",
+    "sub_metering_1_daily_sum",
+    "sub_metering_2_daily_sum",
+    "sub_metering_3_daily_sum",
+    "sub_metering_remainder_daily_sum_wh",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "measurement_missing_flag"
+  ],
+  "continuous_model_input_fields": [
+    "global_active_power_daily_sum",
+    "global_reactive_power_daily_sum",
+    "voltage_daily_mean",
+    "global_intensity_daily_mean",
+    "sub_metering_1_daily_sum",
+    "sub_metering_2_daily_sum",
+    "sub_metering_3_daily_sum",
+    "sub_metering_remainder_daily_sum_wh",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "binary_unscaled_model_input_fields": [
+    "is_weekend",
+    "measurement_missing_flag"
+  ],
+  "excluded_from_model_input": [
+    "date",
+    "split",
+    "year",
+    "month",
+    "day_of_week",
+    "day_of_year",
+    "expected_minutes",
+    "observed_unique_minutes",
+    "*_valid_minutes",
+    "*_valid_ratio",
+    "global_active_energy_kwh",
+    "target_observed_mask",
+    "target_global_active_power_daily_sum_raw",
+    "target_global_active_power_daily_sum_scaled",
+    "any future date numeric value"
+  ],
+  "missing_handling": {
+    "target": "Preserve raw target and target_observed_mask. Do not interpolate, backward fill, globally fill, or otherwise replace missing labels.",
+    "measurement_missing_flag": "1 when any original physical daily measurement used by the history feature set is missing before filling; otherwise 0.",
+    "historical_numeric_inputs": "Sort by date and forward fill only. No backward fill, no interpolation, no future values. If an initial missing value cannot be forward-filled, replace only with that column median computed from observed training rows.",
+    "sub_metering_remainder_daily_sum_wh": "Do not independently fill. Fill global_active_power_daily_sum and sub_metering_1/2/3 first, then recompute global_active_power_daily_sum * 1000 / 60 - sub_metering_1_daily_sum - sub_metering_2_daily_sum - sub_metering_3_daily_sum."
+  },
+  "standardization": {
+    "input_features": "Continuous model input features are standardized with mean and std fitted on the training split after allowed input filling. Validation and test use training parameters only. is_weekend and measurement_missing_flag remain 0/1.",
+    "target": "Target mean and std are fitted only from training rows where target_observed_mask=1. Missing target labels remain NaN after scaling.",
+    "std_zero_rule": "If a training std is zero, use scale 1.0 for that field."
+  },
+  "training_evaluation_rules_for_future_stage": {
+    "loss": "Use masked loss: only observed target positions contribute to optimization.",
+    "metrics": "Use masked MSE and masked MAE: only observed ground-truth positions are evaluated.",
+    "windowing": "Input window length is 90; forecast_horizon is 90 or 365; the two horizons are trained separately. For training samples, both input and output stay within the training period. For validation and test samples, the output window must stay within that split, while the 90-day historical input may use dates before the split start because those observations are already available before the forecast origin."
+  },
+  "window_outputs": {
+    "npz": {
+      "h90_train": "data/processed/windows_h90_train.npz",
+      "h90_val": "data/processed/windows_h90_val.npz",
+      "h90_test": "data/processed/windows_h90_test.npz",
+      "h365_train": "data/processed/windows_h365_train.npz",
+      "h365_val": "data/processed/windows_h365_val.npz",
+      "h365_test": "data/processed/windows_h365_test.npz"
+    },
+    "manifests": {
+      "h90": "data/processed/window_manifest_h90.csv",
+      "h365": "data/processed/window_manifest_h365.csv"
+    },
+    "metadata": "data/processed/window_dataset_metadata.json"
+  }
+}

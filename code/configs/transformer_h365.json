@@ -1,0 +1,31 @@
+{
+  "model_type": "transformer_direct",
+  "horizon": 365,
+  "seed": 2026,
+  "data_protocol_path": "configs/data_protocol.json",
+  "preprocessor_fit_path": "data/processed/modeling_preprocessor_train_fit.json",
+  "data": {
+    "train_npz": "data/processed/windows_h365_train.npz",
+    "val_npz": "data/processed/windows_h365_val.npz"
+  },
+  "model": {
+    "input_dim": 14,
+    "d_model": 64,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_feedforward": 128,
+    "dropout": 0.1,
+    "horizon": 365,
+    "max_seq_len": 90
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "max_epochs": 150,
+    "early_stopping_patience": 20,
+    "gradient_clip_norm": 1.0,
+    "num_workers": 0
+  }
+}

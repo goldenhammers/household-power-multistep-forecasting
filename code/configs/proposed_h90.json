@@ -1,0 +1,35 @@
+{
+  "model_type": "decomp_tcn_transformer_direct",
+  "horizon": 90,
+  "seed": 2026,
+  "device": "cuda:0",
+  "data_protocol_path": "configs/data_protocol.json",
+  "preprocessor_fit_path": "data/processed/modeling_preprocessor_train_fit.json",
+  "data": {
+    "train_npz": "data/processed/windows_h90_train.npz",
+    "val_npz": "data/processed/windows_h90_val.npz"
+  },
+  "model": {
+    "input_dim": 14,
+    "seq_len": 90,
+    "d_model": 64,
+    "nhead": 4,
+    "transformer_num_layers": 2,
+    "dim_feedforward": 128,
+    "tcn_kernel_size": 3,
+    "tcn_dilations": [1, 2, 4],
+    "moving_average_window": 7,
+    "dropout": 0.1,
+    "horizon": 90
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 150,
+    "early_stopping_patience": 20,
+    "gradient_clip_norm": 1.0,
+    "num_workers": 0
+  }
+}

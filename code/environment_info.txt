@@ -1,0 +1,9 @@
+Python: 3.13.12
+PyTorch: 2.10.0+cu128
+NumPy: 2.3.5
+Pandas: 2.3.3
+Matplotlib: 3.10.8
+CUDA available: True
+Formal experiments physical GPU: 0
+GPU model used in formal experiments: NVIDIA GeForce RTX 3090
+Formal experiment seeds: 2026, 2027, 2028, 2029, 2030
